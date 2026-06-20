@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Раъношка!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #05070a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Задний фон со звездами */
+        .stars-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #05070a 100%);
+            z-index: -1;
+        }
+        .stars-bg::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.4;
+        }
+
+        /* Контейнер слайдов */
+        .slide-container {
+            width: 100%;
+            max-width: 750px;
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(5, 7, 10, 0.65);
+            backdrop-filter: blur(20px);
+            padding: 50px 40px;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: #ffffff; z-index: 2; }
+        h1 { font-size: 38px; text-align: center; color: #facc15; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(250, 204, 21, 0.2); }
+        h2 { font-size: 30px; text-align: center; color: #38bdf8; margin-bottom: 30px; }
+        
+        .text-p { font-size: 16px; color: #cbd5e1; line-height: 1.8; z-index: 2; text-align: justify; white-space: pre-line; }
+        .handwritten { font-family: 'Marck Script', cursive !important; font-size: 26px; color: #fb7185; text-align: right; width: 100%; margin-top: 25px; }
+
+        /* Стильная кнопка Telegram и YouTube */
+        .tg-music-btn, .yt-video-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            z-index: 10;
+            animation: pulseBtn 2s infinite;
+        }
+        .tg-music-btn {
+            background: linear-gradient(135deg, #2481cc 0%, #2a96e8 100%);
+            box-shadow: 0 0 20px rgba(42, 150, 232, 0.4);
+        }
+        .tg-music-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(42, 150, 232, 0.7);
+        }
+        
+        .yt-video-btn {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        .yt-video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Валентинки (Слайд 3) */
+        .valentine-box {
+            width: 100%;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            touch-action: none;
+        }
+        
+        .valentine-content {
+            opacity: 0;
+            filter: blur(5px);
+            transition: opacity 0.3s ease, filter 0.3s ease;
+        }
+        
+        .valentine-box h3 { font-size: 19px; color: #fb7185; margin-bottom: 10px; font-weight: 600; text-align: left; }
+        .valentine-box p { font-size: 14.5px; color: #e2e8f0; line-height: 1.7; text-align: justify; }
+
+        .secret-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fb7185 0%, #be123c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .valentine-box.revealed .secret-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .valentine-box.revealed .valentine-content {
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        /* Полароиды (Слайд 4) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            border-radius: 2px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .polaroid img { width: 100%; height: 220px; object-fit: cover; border-radius: 2px; }
+        .polaroid .caption { 
+            color: #1e1b4b; 
+            font-family: 'Marck Script', cursive; 
+            text-align: center; 
+            margin-top: 15px; 
+            font-size: 16px; 
+            line-height: 1.4;
+        }
+        .polaroid:hover { transform: scale(1.03) !important; z-index: 5; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+            .slide-container { padding: 30px 20px; min-height: auto; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .polaroid img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<div class="slide-container">
+    <a href="https://t.me/forrayan21/3" target="_blank" class="tg-music-btn">
+        ✈️ Включить трек в Telegram фоном
+    </a>
+    
+    <h1>С днём рождения, Раъношка!</h1>
+    <div class="text-p">
+        Самая восхитительная девушка на свете сегодня празднует свой 18-ый день рождения! Ты прекрасна, Раъно. Ты самая незабываемая. Девушка с обворожительной внешностью и безумно глубокой личностью, в которую я и влюбилась по уши. 
+
+        Твоя душа ощущается как дом, тепло и уют. Место, где ты ни за что не почувствуешь себя брошенным. Ты нежная, безумно ласковая и мягкая, но в то же время в силах постоять за себя и быть твёрдой в своих словах, в этом твоя особенность. От тебя веет уверенностью, даже если внутри ты себя так ощущаешь не всегда. Ты способна лишь своим присутствием приковать к себе всё внимание. Ты харизматичная и до безумия красивая. 
+
+        А ещё, ты очень умная, безумно талантливая и мудрая девушка, с которой жизнь ощущается иначе. После твоего появления мой мир стал ярче, интереснее и живее. Твои интересы делают тебя по-настоящему особенной, как и преданность делу, которое тебе нравится. Твоё желание узнавать больше, делать лучше, добиваться своего, это всё то, что делает тебя тобой. То, что делает тебя уникальной.
+    </div>
+    <div class="handwritten">Запусти музыку в ТГ и листай вниз...</div>
+</div>
+
+<div class="slide-container">
+    <h2>Ты — моё вдохновение</h2>
+    <div class="text-p">
+        Ты как бесконечное множество сравнений и описаний поэтами их самых любимых муз, их вдохновение длинною в жизнь. Как художник, навечно влюблённый в своё творение, запавшее в сердца незнакомцев на целые века. Ты как музыка, которую исполняют самые любимые друг для друга люди, продуманная до мелочей и переслушиваемая сутками. 
+
+        Ты - всё то искусство, пытающееся отобразить любимое и неповторимое, запечатлеть моменты особого счастья и сохранить его на целые поколения. Ты как идеал, что-то превзошедшее всё уже существующее, который невозможно передать ни одним словом, картиной, музыкой. Это возможно только почувствовать. 
+
+        Так что не разрешай всем подряд подобраться к тебе слишком близко. Там, глубоко, ты - самая хрупкая и любимая девочка, малышка, которая хочет чтобы мир навсегда стал добрым. Много желающих обидеть что-то такое нежное и беззащитное, но ты никогда не позволяй этому случится. Береги то, что в тебе есть, потому что эта девочка внутри тебя - это то, что не даёт тебе превратиться во что-то неживое и грубое.
+    </div>
+</div>
+
+<div class="slide-container">
+    <h2>Три важных напоминания</h2>
+    
+    <div class="valentine-box">
+        <div class="secret-overlay">❤️ Зажми, чтобы прочитать...</div>
+        <div class="valentine-content">
+            <h3>Когда сомневаешься в силах</h3>
+            <p>Если ты вдруг не уверена в своих силах, сомневаешься в решении, чувствуешь себя потерянной или выгоревшей — вспомни, что я верю в тебя. Несмотря ни на что, я верю в твои силы и уверена, что у тебя всё обязательно получится. Мы все верим. Даже если что-то случится не по плану или результат не будет соответствовать твоим ожиданиям, знай, что это не даёт тебе никакой оценки как человеку. Ты не станешь от этого хуже, не будешь менее любима или не так нужна. Ты всегда самая-самая, несмотря ни на что. А ещё, у тебя всегда есть кое-что большее, чем всё то материальное, о чём ты так переживаешь! Никогда не бойся попробовать снова. Никогда не бойся начать заново. Никогда не сдавайся. А ещё, ты всегда имеешь право на отдых. Не заставляй себя делать то, что изнуряет, и не разрешай чужим вмешиваться в твоё состояние и давать указания. Совершенствуйся, прислушивайся к советам близких и делай так, как посчитаешь правильным для себя.</p>
+        </div>
+    </div>
+
+    <div class="valentine-box">
+        <div class="secret-overlay">❤️ Зажми, чтобы прочитать...</div>
+        <div class="valentine-content">
+            <h3>Когда хочется любви</h3>
+            <p>Когда тебе особенно хочется любви или ты скучаешь — вспомни, что ты самая драгоценная девушка. Самая красивая и самая любимая. Ты самая-самая, и я безумно люблю тебя с головы до ног. Ты хороша во всем и всегда. Ты моя родная, моя ласковая кошечка. Если бы я могла, я бы тебя зацеловала, я бы очень крепко, но нежно обняла тебя, погладила любимые волосы и спинку и обязательно поцеловала тебя в носик, чтобы ты знала, что я тут, я рядом и я безумно люблю. Вспомни, какие осторожные, но такие любвеобильные мы были в начале. Это никуда не пропало, Раъноша, я всё так же люблю тебя. Люблю в ссоре, люблю злой, обиженной, грустной. Люблю тебя такую так же сильно, как и весёлую, вдохновенную и счастливую. Ты в моём сердце, в моих мыслях. Ты то, из чего состоит моя жизнь.</p>
+        </div>
+    </div>
+
+    <div class="valentine-box">
+        <div class="secret-overlay">❤️ Зажми, чтобы прочитать...</div>
+        <div class="valentine-content">
+            <h3>Когда особенно одиноко</h3>
+            <p>Когда ощущаешь себя особенно одиноко или если у тебя что-то случится — подумай о том, что я всегда с тобой. Что бы ни случилось, я рядом. Я верю в тебя до последнего, знаю, что ты справишься. Что бы там ни было, если я не с тобой прямо сейчас, подумай о том, что я в твоём сердце, в твоей душе. Всегда поддерживаю тебя. Вспомни, как мы вместе сначала на всё ругались, а потом спокойно старались разобраться, что делать дальше. Делай так же и знай, что я с тобой. Иногда сложно, но это всё временно. Это то, что нас воспитывает, даже если мы сами этого не всегда хотим. Это уроки жизни, без которых мы не были бы такими, какие есть. Но, знаешь, всё точно будет хорошо, и пусть всё будет так, как хочешь ты. И если ты будешь верить в лучшее, оно обязательно случится.</p>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container">
+    <h2>Каждая твоя черта</h2>
+    <div class="gallery-grid">
+        <div class="polaroid" style="transform: rotate(-2deg);">
+            <img src="https://i.ibb.co/DfNLFYGP/image.jpg" alt="Твои глаза">
+            <div class="caption">Твои невероятные глаза. Мои самые любимые, медовые, а на солнце янтарные, будто светятся изнутри. Глаза, за которыми прячется огромный мир. Глаза, им ещё предстоит увидеть много восхитительных вещей.</div>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(-1.5deg);">
+            <img src="https://i.ibb.co/J0YFtGx/image.jpg" alt="Твои волосы">
+            <div class="caption">Твои шикарные волосы. Люблю твои кудряшки особенно сильно. Люблю то, что они всегда выглядят превосходно хорошо, несмотря ни на что.</div>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(3deg);">
+            <img src="https://i.ibb.co/Hp93dBry/image.jpg" alt="Твой нос">
+            <div class="caption">Твой нос. Кто бы что ни говорил, я желаю, чтобы он никогда не был твоим комплексом ни в какой степени. Он безумно красивый, он выглядит очень изысканно и он до невозможного тебе идёт.</div>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(2deg);">
+            <img src="https://i.ibb.co/spcFqZ10/image.jpg" alt="Ты">
+            <div class="caption">Тебя. Люблю в тебе всё. От начала до конца. Каждую твою черту. Засматриваюсь на тебя каждый раз словно впервые, удивляясь, что ты правда настоящая. Ты куколка. Каждая деталь твоей внешности отражает тебя и твою красоту до невероятного. Ты самая настоящая принцесса.</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container">
+    <h2>Особый подарок</h2>
+    <div class="text-p">
+        Но, кроме огромных текстов, к которым ты так привыкла, я приготовила ещё кое-что особенное. Это видео. Ты заметишь как сильно выросла и поменялась, но ещё ты услышишь несколько важных напоминаний. Обязательно прислушайся к ним! 
+        В общем, не буду томить. Приятного просмотра тебе)
+    </div>
+    
+    <a href="https://youtu.be/nnow9UEnB8g?si=g5BgdkHKGMv4Wumt" target="_blank" class="yt-video-btn">
+        🎬 Посмотреть видео на YouTube
+    </a>
+    
+    <div class="handwritten">Безумно тебя люблю...</div>
+</div>
+
+<script>
+    // Скрипт для удержания валентинок
+    document.querySelectorAll('.valentine-box').forEach(box => {
+        const startReveal = (e) => {
+            if(e.type === 'touchstart') e.preventDefault(); 
+            box.classList.add('revealed');
+        };
+        const stopReveal = () => {
+            box.classList.remove('revealed');
+        };
+
+        box.addEventListener('mousedown', startReveal);
+        box.addEventListener('mouseup', stopReveal);
+        box.addEventListener('mouseleave', stopReveal);
+
+        box.addEventListener('touchstart', startReveal);
+        box.addEventListener('touchend', stopReveal);
+        box.addEventListener('touchcancel', stopReveal);
+    });
+</script>
+
+</body>
+</html>
